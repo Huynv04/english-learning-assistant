@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: english_learning
+      POSTGRES_PASSWORD: english_learning_dev
+      POSTGRES_DB: english_learning
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
+    external: true
+    name: english-learning-assistant-db-data
