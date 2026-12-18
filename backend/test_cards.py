@@ -73,3 +73,18 @@ def test_list_cards_returns_first_two_cards():
     finally:
         for card_id in created_ids:
             client.delete(f"/cards/{card_id}")
+
+def test_create_card_draft_returns_flashcard():
+    source = "Nina forgot to charge her phone before leaving home."
+
+    response = client.post(
+        "/cards/draft",
+        json={"term": "charge", "source": source},
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "term": "charge",
+        "meaning": "sạc pin",
+        "example": source,
+    }

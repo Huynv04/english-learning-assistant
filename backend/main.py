@@ -27,6 +27,11 @@ class CardInput(BaseModel):
 class Card(CardInput):
     id: int
 
+class DraftRequest(BaseModel):
+    term: Term
+    source: CardText
+
+
 # def connect(): khai báo hàm tên connect. Hàm không nhận tham số vì nó đọc cấu hình từ môi trường.
 # os.environ["DATABASE_URL"] lấy chuỗi kết nối bạn đã đặt trong PowerShell. 
 # Chuỗi này cho Psycopg biết địa chỉ máy chủ, cổng 5434, tên database và thông tin đăng nhập. 
@@ -41,6 +46,14 @@ def connect():
 #DATABASE_URL được bạn đặt trong PowerShell trước khi chạy FastAPI.
 #  Với PostgreSQL đang chạy ở cổng 5434, lệnh của project bạn là:
 #$env:DATABASE_URL = "postgresql://english_learning:english_learning_dev@127.0.0.1:5434/english_learning"
+
+@app.post("/cards/draft", response_model=CardInput)
+def create_card_draft(request: DraftRequest):
+    return CardInput(
+        term = request.term ,
+        meaning= "sạc pin",
+        example= request.source,
+    )
 
 @app.post("/cards", response_model=Card, status_code=201)
 #card: CardInput là “tham số tên card, có kiểu CardInput”.
